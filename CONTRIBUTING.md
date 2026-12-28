@@ -8,7 +8,7 @@
 
 ~~~sh
 npm install -g pnpm@11.25.0
-sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run check
 pnpm test

@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: android-${{ github.ref }}
+  group: android-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 env:
@@ -51,8 +51,11 @@ jobs:
           java-version: '17'
       - name: Install Android SDK packages
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
-        run: |
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          cmdline-tools-version: '17093898'
+          log-accepted-android-sdk-licenses: false
+          packages: 'platform-tools platforms;android-37.0 build-tools;37.0.0 build-tools;36.0.0 ndk;27.1.12297006 cmake;3.22.1'
       - name: Assemble unsigned Android release
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         working-directory: android
