@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Заметки",
+    "slug": "quiet-notes",
+    "platforms":["android"],
+    "version":"1.0.0",
+    "userInterfaceStyle":"light",
+    "android":{
+      "package":"app.quietnotes.local",
+      "versionCode":2,
+      "allowBackup":false,
+      "blockedPermissions":["android.permission.READ_EXTERNAL_STORAGE","android.permission.WRITE_EXTERNAL_STORAGE","android.permission.SYSTEM_ALERT_WINDOW","android.permission.VIBRATE","android.permission.POST_NOTIFICATIONS","android.permission.ACCESS_NETWORK_STATE"],
+      "softwareKeyboardLayoutMode":"resize"
+    }
+  }
+}

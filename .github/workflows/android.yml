@@ -1,0 +1,74 @@
+name: Android
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+env:
+  CI: '1'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Validate release tag and changelog
+        if: github.ref_type == 'tag'
+        run: node scripts/version.mjs check "$GITHUB_REF_NAME"
+      - name: Install locked dependencies
+        run: |
+          npm install -g --ignore-scripts pnpm@11.25.0
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build embedded editor and check types
+        run: pnpm run check
+      - name: Run unit and integration tests
+        run: pnpm test
+      - name: Prepare native project
+        run: pnpm run prepareAndroid
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        run: |
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+      - name: Assemble unsigned Android release
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        working-directory: android
+        env:
+          NODE_ENV: production
+        run: bash gradlew --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process :app:assembleRelease
+      - name: Check APK before signing
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: ./scripts/verify-apk.ps1 -Apk android/app/build/outputs/apk/release/app-release-unsigned.apk -Unsigned
+      - name: Save unsigned package for local signing
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-android-${{ github.sha }}
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

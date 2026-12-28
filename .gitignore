@@ -1,0 +1,35 @@
+# Native and JS outputs
+/node_modules/
+/android/
+/.expo/
+/dist/
+/build/
+.gradle/
+.cxx/
+src/editor/bundle.generated.ts
+*.apk
+*.aab
+*.apks
+*.apk.sha256
+*.idsig
+*.log
+
+# Local credentials and overrides
+.env*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.dpapi
+*.key
+*.pem
+local.properties
+.npmrc
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.iml

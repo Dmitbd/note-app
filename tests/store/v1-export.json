@@ -1,0 +1,85 @@
+{
+  "format": "quiet-notes",
+  "version": 1,
+  "exportedAt": "2026-12-27T21:04:35.659Z",
+  "cardOrder": [
+    2,
+    0,
+    1
+  ],
+  "folders": [
+    { "id": "root", "parentId": null, "title": "Стенд" },
+    { "id": "test", "parentId": "root", "title": "Серия" },
+    { "id": "empty", "parentId": "root", "title": "Резерв" }
+  ],
+  "notes": [
+    { "id": "old", "folderId": "test", "mode": "sheet", "title": "Образец", "html": "<h1>Образец</h1><p>План &lt;А&gt;</p><p>Замер <strong>№1</strong></p>", "autoTitle": true, "subtitle": "" },
+    {
+      "id": "set",
+      "folderId": "test",
+      "mode": "builder",
+      "title": "Сводка",
+      "blocks": [
+        {
+          "id": "description",
+          "type": "text",
+          "style": "p",
+          "color": "none",
+          "text": "План <Б>"
+        },
+        { "id": "intro", "type": "text", "color": "sage", "text": "А\nБ", "style": "h2", "align": "right" },
+        {
+          "id": "tasks",
+          "type": "list",
+          "color": "none",
+          "title": "Контроль",
+          "checkboxes": true,
+          "details": false,
+          "items": [
+            {
+              "id": "item",
+              "text": "Сверить",
+              "checked": true,
+              "detail": "Эталон",
+              "rating": 4
+            }
+          ]
+        },
+        {
+          "id": "grid",
+          "type": "table",
+          "color": "blue",
+          "pinFirst": true,
+          "columns": [
+            {
+              "id": "t",
+              "name": "Код",
+              "type": "text",
+              "width": "compact"
+            },
+            { "id": "n", "name": "Значение", "type": "number" },
+            { "id": "d", "name": "Дата", "type": "date" },
+            { "id": "c", "name": "Принято", "type": "checkbox" },
+            { "id": "s", "name": "Оценка", "type": "rating" },
+            { "id": "l", "name": "Источник", "type": "link", "width": "wide" }
+          ],
+          "rows": [
+            {
+              "id": "one",
+              "values": {
+                "t": "A",
+                "n": -0.5,
+                "d": "2024-02-29",
+                "c": false,
+                "s": "",
+                "l": "https://example.org/a"
+              }
+            }
+          ]
+        }
+      ],
+      "subtitle": ""
+    },
+    { "id": "new", "folderId": "test", "mode": "sheet", "title": "Образец", "autoTitle": true, "html": "<h1>Образец</h1><p>План &lt;А&gt;</p><p>Замер <strong>№1</strong></p>", "subtitle": "" }
+  ]
+}
