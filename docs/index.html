@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9faf5">
+  <meta name="description" content="Заметки для Android. Текст, списки и таблицы на телефоне. Работает без интернета и регистрации. Скачайте подписанный APK с GitHub.">
+  <title>Заметки для Android — скачать APK</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    * { box-sizing:border-box }
+    :root { --ink:#192c24; --green:#41644c; --soft:#53645a; --line:#dce4da }
+    body { margin:0; color:var(--ink); background:#f9faf5; font:17px/1.55 system-ui,sans-serif }
+    header,main,footer { width:min(1136px,90%); margin:auto }
+    a { color:inherit; text-underline-offset:4px; text-decoration-color:#9dae9f }
+    a:hover,summary:hover { color:#34744c; text-decoration-color:currentColor }
+    :focus-visible,input:focus-visible+label { outline:3px solid #34744c; outline-offset:4px }
+    header,nav,.brand,.links,.download,footer { display:flex; align-items:center }
+    header,footer { justify-content:space-between; padding:24px 0 }
+    .brand { gap:12px; font-size:23px; font-weight:700; letter-spacing:-.7px }
+    nav { gap:30px; font-size:15px; font-weight:550 }
+    nav a,.download { text-decoration:none }
+    nav a:hover { text-decoration:underline }
+    .hero { display:grid; grid-template-columns:55% 45%; align-items:center; padding:32px 0 74px }
+    .intro { padding-bottom:40px }
+    .android { display:flex; align-items:center; gap:9px; color:var(--green); font-weight:600; font-size:15px }
+    h1 { font-size:clamp(42px,5.75vw,74px); line-height:1.04; letter-spacing:-.046em; margin:21px 0 26px }
+    h1 span { color:var(--green) }
+    .intro p { color:var(--soft); font-size:clamp(18px,1.65vw,22px); max-width:475px; margin:0 }
+    .links { flex-wrap:wrap; gap:24px; margin:34px 0 14px; font-weight:550 }
+    .download { background:#355c43; color:white; padding:18px 26px; border-radius:17px; gap:13px; font-size:19px; line-height:1.25 }
+    .download:hover { background:#254831; color:white }
+    .meta { color:var(--soft); font-size:14px }
+    .gallery { margin:0; display:flex; flex-wrap:wrap; justify-content:center; min-width:0; isolation:isolate; position:relative }
+    .gallery:before { content:""; position:absolute; width:100%; height:80%; top:5%; background:#dce9d9; border-radius:52% 48% 54% 46% / 39% 51% 49% 61%; transform:rotate(9deg); z-index:-1 }
+    .gallery:after { content:""; position:absolute; z-index:-2; width:43%; height:38%; right:0; top:0; border-radius:45%; background:radial-gradient(#9bb79b 1.3px,transparent 1.5px) 0 0/14px 14px }
+    .gallery input { position:absolute; width:1px; height:1px; opacity:0 }
+    .gallery label { cursor:pointer; padding:9px 16px; border-radius:30px; color:var(--soft); font-size:15px; font-weight:550 }
+    .gallery label:hover { background:#edf2e8 }
+    .gallery input:checked+label { color:#2e5038; background:#deebdb }
+    .phone { order:-1; flex-basis:100%; margin-bottom:30px }
+    .phone img { display:none; margin:auto; width:min(64%,31vh,312px); min-width:238px; height:auto; border-radius:40px; border:7px solid #233029; box-shadow:0 20px 36px -15px #172f244f,0 0 0 2px #637267 }
+    #plan:checked~.phone .plan,#folders:checked~.phone .folders,#text:checked~.phone .text { display:block }
+    .guide { display:grid; grid-template-columns:35% 65%; padding:56px 0 76px; border-top:1px solid var(--line) }
+    h2 { font-size:clamp(27px,3vw,40px); line-height:1.1; letter-spacing:-.04em; margin:12px 0 }
+    details { border-bottom:1px solid var(--line) }
+    summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; font-weight:600; font-size:19px }
+    summary::-webkit-details-marker { display:none }
+    summary:after { content:"+"; font-size:24px; line-height:1; font-weight:400 }
+    details[open] summary:after { content:"−" }
+    details p { margin:0 30px 22px 0; color:var(--soft) }
+    footer { border-top:1px solid var(--line); font-size:14px; color:var(--soft); gap:14px; flex-wrap:wrap }
+    @media (max-width:860px) {
+      .gallery label { padding:8px 10px; font-size:14px }
+      .phone img { min-width:210px }
+      .intro p { max-width:92% }
+      .links { gap:16px; font-size:15px }
+      .download { padding:16px 21px; font-size:17px }
+    }
+    @media (max-width:720px) {
+      header { padding:18px 0 }
+      .brand { font-size:19px; gap:8px }
+      .brand img { width:32px; height:32px }
+      nav { gap:16px; font-size:14px }
+      nav .help { display:none }
+      .hero,.guide { display:block; padding:34px 0 44px }
+      .intro { padding:0 0 46px }
+      h1 { font-size:clamp(36px,10.6vw,60px); margin:14px 0 18px }
+      .intro p { max-width:490px; font-size:17px }
+      .links { margin:24px 0 12px }
+      .meta { font-size:13px }
+      .gallery { max-width:450px; margin:auto }
+      .gallery:before { width:94%; top:7%; height:75%; transform:rotate(3deg) }
+      .gallery:after { top:58px }
+      .phone img { width:min(72%,284px); border-radius:32px; border-width:6px }
+      .phone { order:1; margin:24px 0 0 }
+      .gallery input { top:0 }
+      .guide h2 { margin:0 0 14px }
+      summary { font-size:17px }
+      footer { padding-bottom:36px }
+    }
+    @media (max-width:370px) {
+      .brand { font-size:17px }
+      .download { padding:16px; gap:8px }
+      .gallery label { font-size:13px; padding-inline:8px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.svg" alt="" width="42" height="42">Заметки</div>
+    <nav aria-label="Ссылки">
+      <a class="help" href="#guide">Как начать</a>
+      <a href="https://github.com/Dmitbd/note-app/releases">Все версии</a>
+      <a href="https://github.com/Dmitbd/note-app">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-label="Заметки для Android">
+      <div class="intro">
+        <div class="android">
+          <svg width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="1" width="14" height="22" rx="3"/><path stroke-linecap="round" d="M9 19h2"/></svg>
+          Для Android 11 и новее
+        </div>
+        <h1>Заметки, списки<br><span>и таблицы.</span></h1>
+        <p>Запишите идею, составьте план тренировки или сохраните рецепт. Всё хранится на телефоне и работает без интернета.</p>
+        <div class="links">
+          <a class="download" href="https://github.com/Dmitbd/note-app/releases/latest/download/Notes-release.apk">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            Скачать APK
+          </a>
+          <a href="https://github.com/Dmitbd/note-app/releases/latest">Что нового</a>
+        </div>
+        <div class="meta">ARM64 и x86_64 · Без рекламы и регистрации</div>
+      </div>
+      <figure class="gallery" role="group" aria-label="Снимки приложения">
+        <input type="radio" name="shot" id="plan" checked><label for="plan">Тренировка</label>
+        <input type="radio" name="shot" id="folders"><label for="folders">Папки</label>
+        <input type="radio" name="shot" id="text"><label for="text">Редактор</label>
+        <div class="phone">
+          <img class="plan" src="screenshots/workout.png" alt="План тренировки с отметками и таблицей подходов" width="780" height="1688">
+          <img class="folders" src="screenshots/folders.png" alt="Меню с папками, поиском и корзиной" width="780" height="1688">
+          <img class="text" src="screenshots/formatting.png" alt="Стили заголовков, выделение и цвет текста в заметке" width="780" height="1688">
+        </div>
+      </figure>
+    </section>
+    <section class="guide" id="guide">
+      <h2>Как начать</h2>
+      <div>
+        <details>
+          <summary>Как установить приложение?</summary>
+          <p>Скачайте APK и откройте его на телефоне. Если Android запросит разрешение на установку из этого источника, разрешите её для выбранного браузера или файлового менеджера. Нажмите «Установить». После установки разрешение можно отключить.</p>
+        </details>
+        <details>
+          <summary>Как создать первую заметку?</summary>
+          <p>Откройте меню ☰ и выберите «Создать заметку». Для текста подойдёт «Лист». В «Конструкторе» можно сочетать списки, текст и таблицы. Первая строка станет названием заметки. Нажмите «Сохранить».</p>
+        </details>
+        <details>
+          <summary>Как обновить приложение и сохранить записи?</summary>
+          <p>Скачайте новый APK и установите его поверх предыдущей версии. Не удаляйте приложение перед обновлением. При удалении Android стирает и локальные данные.</p>
+        </details>
+        <details>
+          <summary>Как перенести записи на другой телефон?</summary>
+          <p>Сохраните нужные черновики и восстановите записи из корзины. В разделе «Импорт и экспорт» выберите «Все заметки» и нажмите «Скачать JSON». Перенесите файл на другой телефон и откройте его через «Выбрать файл» в этом же разделе. Файл читается без пароля, храните его в безопасном месте.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Заметки для Android</span>
+    <a href="https://github.com/Dmitbd/note-app/releases/latest/download/Notes-release.apk.sha256">Контрольная сумма SHA-256</a>
+  </footer>
+</body>
+</html>

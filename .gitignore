@@ -3,7 +3,7 @@
 /android/
 /.expo/
 /dist/
-/build/
+build/
 .gradle/
 .cxx/
 src/editor/bundle.generated.ts
@@ -13,6 +13,8 @@ src/editor/bundle.generated.ts
 *.apk.sha256
 *.idsig
 *.log
+*.tmp
+*.tsbuildinfo
 
 # Local credentials and overrides
 .env*

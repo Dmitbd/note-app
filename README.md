@@ -14,15 +14,16 @@
 </h3>
 
 <p align="center">
+  <a href="https://dmitbd.github.io/note-app/">Страница приложения</a> ·
   <a href="https://github.com/Dmitbd/note-app/releases/latest">Последний выпуск</a> ·
   <a href="https://github.com/Dmitbd/note-app/releases">Все версии</a> ·
   <a href="https://github.com/Dmitbd/note-app/releases/latest/download/Notes-release.apk.sha256">Контрольная сумма SHA-256</a>
 </p>
 
 <p align="center">
-  <a href="screenshots/folders.png"><img src="screenshots/folders.png" width="31%" alt="Папки с заметками и поиск по коллекции"></a>
-  <a href="screenshots/workout.png"><img src="screenshots/workout.png" width="31%" alt="План тренировки с чек-листом и таблицей упражнений"></a>
-  <a href="screenshots/formatting.png"><img src="screenshots/formatting.png" width="31%" alt="Выделение слова и панель форматирования текста"></a>
+  <a href="docs/screenshots/folders.png"><img src="docs/screenshots/folders.png" width="31%" alt="Папки с заметками и поиск по коллекции"></a>
+  <a href="docs/screenshots/workout.png"><img src="docs/screenshots/workout.png" width="31%" alt="План тренировки с чек-листом и таблицей упражнений"></a>
+  <a href="docs/screenshots/formatting.png"><img src="docs/screenshots/formatting.png" width="31%" alt="Выделение слова и панель форматирования текста"></a>
 </p>
 
 ## Установка
