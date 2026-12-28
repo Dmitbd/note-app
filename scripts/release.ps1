@@ -1,4 +1,4 @@
-#Requires -Version 7.3
+#Requires -Version 7.4
 [CmdletBinding()]
 param([string]$Apk, [switch]$PrepareOnly)
 $ErrorActionPreference = 'Stop'
@@ -63,8 +63,10 @@ if (!$run) { throw 'No tag workflow found. Run Android on this tag from Actions 
 Write-Host $run.url
 if ($run.status -ne 'completed') {
   gh run watch $run.databaseId -R $repo --exit-status --interval 20 --compact
-} elseif ($run.conclusion -ne 'success') {
-  throw 'The tag build failed. Inspect Actions before retrying.'
+}
+$checked = gh run view $run.databaseId -R $repo --json headBranch,headSha,conclusion | ConvertFrom-Json
+if ($checked.headBranch -ne $tag -or $checked.headSha -ne $commit -or $checked.conclusion -ne 'success') {
+  throw 'The version build is not successful for this commit and tag. Inspect Actions before retrying.'
 }
 
 if (!$Apk) {
