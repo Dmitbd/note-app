@@ -1,3 +1,4 @@
+#Requires -Version 7.3
 [CmdletBinding()]
 param(
   [Parameter(Mandatory)][string]$Apk,
@@ -79,7 +80,10 @@ if ($LASTEXITCODE) { throw 'APK metadata inspection failed' }
 $manifest = (& $aapt dump xmltree $path AndroidManifest.xml 2>&1) -join [Environment]::NewLine
 if ($LASTEXITCODE) { throw 'Manifest inspection failed' }
 $identity = "package: name='$appId' versionCode='$code' versionName='$version'"
-if (!$badging[0].StartsWith($identity, [StringComparison]::Ordinal)) { throw 'Unexpected package or version' }
+$packages = @($badging -cmatch '^package:')
+if ($packages.Count -ne 1 -or !$packages[0].StartsWith($identity, [StringComparison]::Ordinal)) {
+  throw 'Unexpected package or version'
+}
 if ($badging -notcontains "sdkVersion:'30'" -or $badging -notcontains "targetSdkVersion:'36'") {
   throw 'Review Android compatibility'
 }
@@ -101,7 +105,7 @@ try {
   if ($Unsigned -and $names -match '^META-INF/(?:[^/]+\.(?:SF|RSA|DSA|EC)|SIG-[^/]+)$') {
     throw 'JAR signature found in unsigned input'
   }
-  if ($names -match '\.(keystore|jks|p12|pfx|dpapi|key|pem)$|qa-store\.txt') {
+  if ($names -match '\.(keystore|jks|p12|pfx|dpapi|key|pem)$|qa(?:73)?-(?:store|result)\.txt') {
     throw 'Unexpected private or QA data in APK'
   }
   $required = @('classes.dex', 'resources.arsc', 'assets/index.android.bundle')
